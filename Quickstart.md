@@ -423,9 +423,3 @@ GeoSpark.startSelfTrackingCustom(true,true,GeoSpark.ActivityType.FITNESS,
     location data back to your server from the SDK directly without
     communicating to our server. This allows you to keep complete
     privacy of your data and manage your security standards.  
-
-<div class="pageSectionHeader">
-
-## Attachments:
-
-</div>

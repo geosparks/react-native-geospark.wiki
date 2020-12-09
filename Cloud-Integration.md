@@ -107,7 +107,7 @@ below:
 
 |                       |            |                                                  |
 | --------------------- | ---------- | ------------------------------------------------ |
-| **Key**               | **Type**   | **Description **                                 |
+| **Key**               | **Type**   | **Description**                                 |
 | `latitude`            | `Float`    | Geographic coordinate north-south                |
 | `longitude`           | `Float`    | Geographic coordinate west-east                  |
 | `course`              | `Float`    | Direction heading in relation to north           |

@@ -1,11 +1,11 @@
+# Quickstart (React Native)
+
 The GeoSpark React Native SDK makes it quick and easy to build a
 location tracker for your React Native app. We provide powerful and
 customizable tracking modes and features that can be used to collect
 your users location updates.
 
 # **Install the module**
-
------
 
 In your project directory, install from npm, and then link it.
 
@@ -23,8 +23,6 @@ $ react-native link react-native-geospark
 </div>
 
 # **Installation**
-
------
 
 **iOS**
 
@@ -90,8 +88,6 @@ dependencies {
 </div>
 
 # **Initialize SDK**
-
------
 
 Import the module in `App.js` file
 
@@ -203,8 +199,6 @@ return true
 
 # **Request Location Permission**
 
------
-
 Get location permission from the App user on the device. Also check if
 the user has turned on location services for the device. In addition,
 get motion permission for iOS.
@@ -266,8 +260,6 @@ GeoSpark.requestBackgroundLocationPermission();
 </div>
 
 # **Tracking Modes**
-
------
 
 GeoSpark has three default tracking modes along with a custom version.
 They differ based on the frequency of location updates and battery
@@ -416,17 +408,7 @@ GeoSpark.startSelfTrackingCustom(true,true,GeoSpark.ActivityType.FITNESS,
 
 </div>
 
-Related guides:
-
-  - [<span class="underline">Choosing the right tracking method for
-    every use case</span>](http://motion.dev/)
-
-  - [<span class="underline">Tracking Method
-    Reference</span>](http://motion.dev/)
-
 # Next Steps
-
------
 
   - **Cloud Integration**  
     Cloud integration is when we manage your data through our servers

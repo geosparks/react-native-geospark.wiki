@@ -1,5 +1,3 @@
-# Quickstart (React Native)
-
 The GeoSpark React Native SDK makes it quick and easy to build a
 location tracker for your React Native app. We provide powerful and
 customizable tracking modes and features that can be used to collect

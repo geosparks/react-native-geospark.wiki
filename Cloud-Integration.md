@@ -1,8 +1,4 @@
-# Cloud Integration (React Native)
-
 # Creating Users
-
------
 
 Once the SDK is initialized, we need to *create* or *get a user* to
 start the tracking and use other methods. Every user created will have a

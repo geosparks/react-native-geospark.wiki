@@ -46,7 +46,7 @@ terminal.
 To configure the location services, add following entries to the
 **Info.plist** file.
 
-![](attachments/1047134220/1047134239.png)
+
 
 Then, in your project settings, go to `Capabilities > Background Modes`
 and turn on background fetch, location updates, remote-notifications.
@@ -427,14 +427,5 @@ GeoSpark.startSelfTrackingCustom(true,true,GeoSpark.ActivityType.FITNESS,
 <div class="pageSectionHeader">
 
 ## Attachments:
-
-</div>
-
-<div class="greybox" data-align="left">
-
-![](images/icons/bullet_blue.gif)
-[4.png](attachments/1047134220/1047134239.png) (image/png)  
-![](images/icons/bullet_blue.gif)
-[3.png](attachments/1047134220/1047298053.png) (image/png)  
 
 </div>

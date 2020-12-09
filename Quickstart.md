@@ -129,19 +129,6 @@ public class MainApplication extends Application implements ReactApplication {
 
 Import GeoSpark into your `AppDelegate` file.
 
-**Swift**
-
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
-import GeoSpark
-```
-
-</div>
-
-</div>
 
 **Objective-C**
 
@@ -161,22 +148,6 @@ Initialize the SDK in your `AppDelegate` class before calling any other
 GeoSpark methods under this
 `application:didFinishLaunchingWithOptions:`
 
-**Swift**
-
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
-func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {    
-GeoSpark.intialize("PUBLISHABLEKEY")        
-return true
-}
-```
-
-</div>
-
-</div>
 
 **Objective-C**
 
@@ -186,7 +157,7 @@ return true
 
 ``` java
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {    
-   [GeoSpark intialize:@"PUBLISHABLEKEY"];    
+   [GeoSpark intialize:@"PUBLISHABLEKEY" :nil :nil :nil :nil :AWSRegionUnknown];  
     return YES;
 }
 ```

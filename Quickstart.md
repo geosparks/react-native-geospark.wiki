@@ -46,12 +46,12 @@ terminal.
 To configure the location services, add following entries to the
 **Info.plist** file.
 
-
+![](https://gblobscdn.gitbook.com/assets%2F-LSIY5fR7w61d6wHf6iI%2F-LWA3HF19_HBBEZj1hrU%2F-LWA55gjYBsLYYd8f_Oi%2F4.png?alt=media&token=4feb38a5-d013-43ab-81a6-7b69f96e09c4)
 
 Then, in your project settings, go to `Capabilities > Background Modes`
 and turn on background fetch, location updates, remote-notifications.
 
-![](attachments/1047134220/1047298053.png)
+![](https://gblobscdn.gitbook.com/assets%2F-LSIY5fR7w61d6wHf6iI%2F-LWA3HF19_HBBEZj1hrU%2F-LWA5AepQh8EoHoIB3xS%2F3.png?alt=media&token=9436cc91-33b6-4126-8629-c610d80bb281)
 
 Then, go to Build Settings in the project targets and change 'Always
 Embed Swift Standard Libraries' to 'Yes'.

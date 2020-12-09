@@ -379,7 +379,7 @@ GeoSpark.startSelfTrackingCustom(true,true,GeoSpark.ActivityType.FITNESS,
 
 # Next Steps
 
-  - **Cloud Integration**  
+  - <a href="https://github.com/geosparks/react-native-geospark/wiki/Cloud-Integration">**Cloud Integration**<a>  
     Cloud integration is when we manage your data through our servers
     providing you a system of tools and technologies that connects
     various applications and systems for the real-time exchange of
@@ -389,7 +389,7 @@ GeoSpark.startSelfTrackingCustom(true,true,GeoSpark.ActivityType.FITNESS,
     
     ”**or”**  
 
-  - **Self-Managed Integration**  
+  - <a href="https://github.com/geosparks/react-native-geospark/wiki/Self-Managed-Integration">**Self-Managed Integration**<a>  
     Self-managed integration is when you manage your data by sending all
     location data back to your server from the SDK directly without
     communicating to our server. This allows you to keep complete

@@ -117,7 +117,7 @@ tracker:
 
 |                       |            |                                               |
 | --------------------- | ---------- | --------------------------------------------- |
-| **Key**               | **Type**   | **Description **                              |
+| **Key**               | **Type**   | **Description**                              |
 | `latitude`            | `Float`    | Geographic coordinate north-south             |
 | `longitude`           | `Float`    | Geographic coordinate west-east               |
 | `speed`               | `Float`    | Speed in kilometers per hour (only in motion) |

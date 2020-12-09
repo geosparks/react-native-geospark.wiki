@@ -103,7 +103,6 @@ below:
 
 <div class="table-wrap">
 
-|                       |            |                                                  |
 | --------------------- | ---------- | ------------------------------------------------ |
 | **Key**               | **Type**   | **Description **                                 |
 | `latitude`            | `Float`    | Geographic coordinate north-south                |

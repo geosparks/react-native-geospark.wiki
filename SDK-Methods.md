@@ -71,7 +71,6 @@ GeoSpark.subscribeTripStatus("GeoSpark Trip ID");
 
 To listen to location updates
 
-**Android**
 
 You only need to call these methods once, as these settings will be
 persisted across App sessions.
@@ -168,45 +167,8 @@ GeoSpark.stopListener('error');
 
 </div>
 
-**iOS**
 
-To listen to location updates create a class that implements
-GeoSparkDelegate and then call `GeoSpark.delegate`.
 
-Set yourGeoSparkDelegate in a code path that will be initialized and
-executed in the background. For example, make your AppDelegate implement
-GeoSparkDelegate, not a ViewController. AppDelegate will be initialized
-in the background, whereas a ViewController may not
-be.
-
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
-(BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    // Override point for customization after application launch.
-    [GeoSpark setDelegate:self];
-    return YES;
-}
-- (void)didUpdateLocation:(GeoSparkLocation *)location{
-    //receive own location updates here
-    //do something with location data using location
-}
-- (void)didReceiveEvents:(GeoSparkEvents *)events{
-    //receive  user's events updates here
-}
-- (void)didReceiveUserLocation:(GeoSparkLocationReceived *)location{
-    //receive other user's location updates here
-}
-- (void)didReceiveTripStatus:(TripStatusListener *)tripStatus{
-    //do something with trip status data
-}
-```
-
-</div>
-
-</div>
 
 To stop receiving location updates, use the below method.
 

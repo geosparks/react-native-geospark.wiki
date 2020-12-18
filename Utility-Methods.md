@@ -519,8 +519,6 @@ GeoSpark.locationPublisher(Boolean);
 
 </div>
 
-</div>
-
 <div class="table-wrap">
 
 <table>
@@ -538,5 +536,27 @@ GeoSpark.locationPublisher(Boolean);
 </tr>
 </tbody>
 </table>
+
+# Accuracy filter
+For enable accuracy filter for passive , active and reactive tracking
+
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+``` java
+GeoSpark.enableAccuracyEngine();
+```
+
+for disable accuracy filter
+
+```
+ GeoSpark.disableAccuracyEngine();
+```
+
+</div>
+
+</div>
+
 
 </div>

@@ -64,7 +64,7 @@ dependencies below in your `app build.gradle` file.
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: groovy; gutter: false; theme: Confluence" data-theme="Confluence"}
 dependencies {
- implementation 'com.geospark.android:geospark:3.0.4'
+ implementation 'com.geospark.android:geospark:3.1.0'
 }
 ```
 

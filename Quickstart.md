@@ -3,42 +3,33 @@ location tracker for your React Native app. We provide powerful and
 customizable tracking modes and features that can be used to collect
 your users location updates.
 
-# **Install the module**
+Here’s a link to our example app :
+[https://github.com/geosparks/geospark-react-native-example](https://github.com/geosparks/geospark-react-native-example)
+
+**Install the module**
+======================
+
 
 In your project directory, install from npm, and then link it.
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 $ npm install react-native-geospark --save
 $ react-native link react-native-geospark
 ```
 
-</div>
+**Installation** 
+================
 
-</div>
-
-# **Installation**
 
 **iOS**
 
 Install using Cocoapods, open `podfile` and add SDK to file.
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 pod 'GeoSpark'
 ```
 
-</div>
-
-</div>
-
-Once you have updated your `podfile`, **** run `pod install` in your
+Once you have updated your `podfile`,****run `pod install` in your
 terminal.
 
 **Configure project**
@@ -71,45 +62,27 @@ Embed Swift Standard Libraries' to 'Yes'.
 Install the SDK to your project via `Gradle` in Android Studio, add the
 dependencies below in your `app build.gradle` file.
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` groovy
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: groovy; gutter: false; theme: Confluence" data-theme="Confluence"}
 dependencies {
  implementation 'com.geospark.android:geospark:3.0.4'
 }
 ```
 
-</div>
+**Initialize SDK** 
+==================
 
-</div>
-
-# **Initialize SDK**
 
 Import the module in `App.js` file
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 import GeoSpark from 'react-native-geospark'; 
 ```
-
-</div>
-
-</div>
 
 **Android**
 
 Initialize the SDK with your `publishable key`.
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 //In onCreate method of your Application class include the code below.
 public class MainApplication extends Application implements ReactApplication {
   @Override   
@@ -121,62 +94,79 @@ public class MainApplication extends Application implements ReactApplication {
 };    
 ```
 
-</div>
-
-</div>
-
 **iOS**
 
 Import GeoSpark into your `AppDelegate` file.
 
-
 **Objective-C**
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 #import <GeoSpark/GeoSpark.h>
 ```
 
-</div>
-
-</div>
-
 Initialize the SDK in your `AppDelegate` class before calling any other
-GeoSpark methods under this
-`application:didFinishLaunchingWithOptions:`
-
+GeoSpark methods under this `application:didFinishLaunchingWithOptions:`
 
 **Objective-C**
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {    
    [GeoSpark intialize:@"PUBLISHABLEKEY" :nil :nil :nil :nil :AWSRegionUnknown];  
     return YES;
 }
 ```
 
-</div>
+Creating Users 
+==============
 
-</div>
 
-# **Request Location Permission**
+Once the SDK is initialized, we need to *create* or *get a user* to
+start the tracking and use other methods. Every user created will have a
+unique GeoSpark identifier which will be used later to login and access
+developer APIs. We can call it as GeoSpark userId.
+
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+GeoSpark.createUser("Description", success => {
+ // do something on success    
+},
+error => {
+// do something on error
+});
+```
+
+The option *user description* can be used to update your user
+information such as name, address or add an existing user ID. Make sure
+the information is encrypted if you are planning to save personal user
+information like email or phone number.
+
+You can always set or update user descriptions later using the below
+code.
+
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+GeoSpark.setDescription("SET USER DESCRIPTION HERE");
+```
+
+If you already have a GeoSpark userID which you would like to reuse
+instead of creating a new user, use the below to get user session.
+
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+GeoSpark.getUser("USER-ID", success => {
+// do something on success    
+},
+error => {
+// do something on error
+});
+```
+
+**Request Permissions** 
+=======================
+
 
 Get location permission from the App user on the device. Also check if
 the user has turned on location services for the device. In addition,
 get motion permission for iOS.
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 // Call this method to check Location Permission for Android & iOS
 GeoSpark.checkLocationPermission( status => {    
 // do something with status
@@ -186,17 +176,9 @@ GeoSpark.checkLocationPermission( status => {
 GeoSpark.requestLocationPermission();
 ```
 
-</div>
-
-</div>
-
 **Android**
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 // Call this method to check Location services for Android
 GeoSpark.checkLocationServices( status => {    
 // do something with status
@@ -205,17 +187,9 @@ GeoSpark.checkLocationServices( status => {
 GeoSpark.requestLocationServices();
 ```
 
-</div>
-
-</div>
-
 To start tracking the location above Android 10
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 // Call this method to check background location permission for Android
 GeoSpark.checkBackgroundLocationPermission( status => {        
 // do something with status
@@ -224,19 +198,27 @@ GeoSpark.checkBackgroundLocationPermission( status => {
 GeoSpark.requestBackgroundLocationPermission();
 ```
 
-</div>
+Location Tracking 
+=================
 
-</div>
 
-# **Tracking Modes**
+### Start Tracking 
+
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+GeoSpark.startTracking(TrackingMode);
+```
+
+Use the tracking modes while you use the startTracking method
+`GeoSpark.startTracking`
+
+### **Tracking Modes** 
 
 GeoSpark has three default tracking modes along with a custom version.
 They differ based on the frequency of location updates and battery
 consumption. The higher the frequency, the higher is the battery
 consumption. Android you must use [foreground
 service](https://developer.android.com/about/versions/oreo/background-location-limits)
-for continuous
-tracking.
+for continuous tracking.
 
 <div class="table-wrap">
 
@@ -249,45 +231,20 @@ tracking.
 
 </div>
 
-Use the tracking modes while you use the startTracking method
-`GeoSpark.startTracking` or `GeoSpark.startSelfTracking`
-
-Example:
-
-For reference check our sample app :
-<https://github.com/geosparks/geospark-react-native-example>
-
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
-//cloud integration
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 //active tracking
 GeoSpark.startTracking(GeoSpark.TrackingMode.ACTIVE);
 // reactive tracking
 GeoSpark.startTracking(GeoSpark.TrackingMode.REACTIVE);
 // active tracking
 GeoSpark.startTracking(GeoSpark.TrackingMode.ACTIVE);
-
-
-//self-managed integration
-//active tracking
-GeoSpark.startSelfTracking(GeoSpark.TrackingMode.ACTIVE);
-// reactive tracking
-GeoSpark.startSelfTracking(GeoSpark.TrackingMode.REACTIVE);
-// active tracking
-GeoSpark.startSelfTracking(GeoSpark.TrackingMode.ACTIVE);
 ```
 
-</div>
-
-</div>
+### Custom Tracking Modes 
 
 The SDK also allows you define a custom tracking mode that allows you to
 customize and build your own tracking modes.
 
-**Android**
 
 <div class="table-wrap">
 
@@ -298,99 +255,45 @@ customize and build your own tracking modes.
 
 </div>
 
+**Android**
+
 **Distance between location updates example code:**
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 //Update location based on distance between locations.
-//cloud integration
 GeoSpark.startTrackingDistanceInterval("DISTANCE IN METERS", "STATIONARY DURATION IN SECONDS",
                         GeoSpark.DesiredAccuracy.HIGH);
-
-//self-managed integration
-GeoSpark.startSelfTrackingDistanceInterval("DISTANCE IN METERS", "STATIONARY DURATION IN SECONDS",
-                        GeoSpark.DesiredAccuracy.HIGH);
 ```
-
-</div>
-
-</div>
 
 **Time between location updates example code:**
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 //Update location based on time interval.
-//cloud integration
 GeoSpark.startTrackingTimeInterval("INTERVAL IN SECONDS", GeoSpark.DesiredAccuracy.HIGH);
-
-//self-managed integration
-GeoSpark.startSelfTrackingTimeInterval("INTERVAL IN SECONDS", GeoSpark.DesiredAccuracy.HIGH);
 ```
-
-</div>
-
-</div>
 
 **iOS**
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
-//cloud integration
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 GeoSpark.startTrackingCustom(allowBackground,pauseAutomatic,activityType,
-                              desiredAccuracy,showBackIndicator,distanceFilter)
-//self-managed integration
-GeoSpark.startSelfTrackingCustom(allowBackground,pauseAutomatic,activityType,
-                              desiredAccuracy,showBackIndicator,distanceFilter)
+                              desiredAccuracy,showBackIndicator,distanceFilter,accuracyFilter);
 ```
-
-</div>
-
-</div>
 
 Example
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
-//cloud integration
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 GeoSpark.startTrackingCustom(true,true,GeoSpark.ActivityType.FITNESS,
-          GeoSpark.DesiredAccuracyIOS.BEST,true,10)
-          
-//cloud integration
-GeoSpark.startSelfTrackingCustom(true,true,GeoSpark.ActivityType.FITNESS,
-          GeoSpark.DesiredAccuracyIOS.BEST,true,10)
+          GeoSpark.DesiredAccuracyIOS.BEST,true,10,10);
 ```
 
-</div>
+You may see a delay if the user's device is in low power mode or has
+connectivity issues.
 
-</div>
+Stop Tracking 
+-------------
 
-# Next Steps
+To stop the tracking use the below method.
 
-  - <a href="https://github.com/geosparks/react-native-geospark/wiki/Cloud-Integration">**Cloud Integration**<a>  
-    Cloud integration is when we manage your data through our servers
-    providing you a system of tools and technologies that connects
-    various applications and systems for the real-time exchange of
-    location data and processes including Insights, Trips, Geofencing
-    and Nearby APIs.
-    
-    
-    ”**or”**  
-
-  - <a href="https://github.com/geosparks/react-native-geospark/wiki/Self-Managed-Integration">**Self-Managed Integration**<a>  
-    Self-managed integration is when you manage your data by sending all
-    location data back to your server from the SDK directly without
-    communicating to our server. This allows you to keep complete
-    privacy of your data and manage your security standards.  
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+GeoSpark.stopTracking();
+```

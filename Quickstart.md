@@ -29,7 +29,7 @@ Install using Cocoapods, open `podfile` and add SDK to file.
 pod 'GeoSpark'
 ```
 
-Once you have updated your `podfile`,****run `pod install` in your
+Once you have updated your `podfile`, run `pod install` in your
 terminal.
 
 **Configure project**
@@ -245,6 +245,7 @@ GeoSpark.startTracking(GeoSpark.TrackingMode.ACTIVE);
 The SDK also allows you define a custom tracking mode that allows you to
 customize and build your own tracking modes.
 
+**Android**
 
 <div class="table-wrap">
 
@@ -254,8 +255,6 @@ customize and build your own tracking modes.
 | Time Interval     | Seconds  | 10s ~ 10800s   |
 
 </div>
-
-**Android**
 
 **Distance between location updates example code:**
 

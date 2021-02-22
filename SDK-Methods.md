@@ -1,26 +1,5 @@
 # Listeners
 You can also get the current status of listeners with the below method.
-
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
-GeoSpark.toggleListener(locations, events, success => {
- // do something on success    
-},
-error => {
-// do something on error
-});
-```
-
-</div>
-
-</div>
-
-You only need to call these methods once, as these settings will be persisted across App sessions.
-To listen for location updates, you can add event listeners:
-
 <div class="code panel pdl" style="border-width: 1px;">
 
 <div class="codeContent panelContent pdl">
@@ -38,6 +17,14 @@ error => {
 
 </div>
 
+You only need to call these methods once, as these settings will be persisted across App sessions.
+
+To listen for location updates, you can add event listeners:
+```
+GeoSpark.startListener('location', (result) => {   
+ // do something with location
+});
+```
 To listen for location received updates, you can add event listeners:
 ```
 GeoSpark.startListener('location_received', (result) => {   
@@ -71,158 +58,6 @@ GeoSpark.stopListener('trip_status');
 //Stop error updates
 GeoSpark.stopListener('error');  
 ```
-
-
-
-
-# Subscribe Location and Trip Status
-
-Now that you have enabled the location listener, use the below method to
-subscribe to your own or other user's location updates and events. 
-
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
-//subscribe to own location updates
-GeoSpark.subscribeLocation();
-
-//subscribe to other user's location updates
-GeoSpark.subscribeUserLocation("GeoSpark User ID");
-
-//subscribe to trip status
-GeoSpark.subscribeTripStatus("GeoSpark Trip ID");
-```
-
-</div>
-
-</div>
-
-To listen to location updates
-
-
-You only need to call these methods once, as these settings will be
-persisted across App sessions.
-
-To listen for location updates, you can add event listeners:
-
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
-GeoSpark.startListener('location', (result) => {   
- // do something with location
-});
-```
-
-</div>
-
-</div>
-
-To listen for location received updates, you can add event listeners:
-
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
-GeoSpark.startListener('location_received', (result) => {   
- // do something with location
-});
-```
-
-</div>
-
-</div>
-
-To listen for trip status updates, you can add event listeners:
-
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
-GeoSpark.startListener('trip_status', (result) => {   
- // do something with trip_status
-});
-```
-
-</div>
-
-</div>
-
-To listen for error updates, you can add event listeners:
-
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
-GeoSpark.startListener('error', (result) => {   
- // do something with error
-});
-```
-
-</div>
-
-</div>
-
-Add event listeners outside of your component lifecycle (e.g., outside
-of `componentDidMount`) if you want them to work when the app is in the
-background.
-
-You can also remove event listeners:
-
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
-//Stop location updates
-GeoSpark.stopListener('location'); 
-
-//Stop location received updates
-GeoSpark.stopListener('location_received');  
-
-//Stop trip updates
-GeoSpark.stopListener('trip_status');  
-
-//Stop error updates
-GeoSpark.stopListener('error');  
-```
-
-</div>
-
-</div>
-
-
-
-
-To stop receiving location updates, use the below method.
-
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
-//unsubscribe to own location updates
-GeoSpark.unSubscribeLocation();
-
-//unsubscribe to other user's location updates
-GeoSpark.unSubscribeUserLocation("GeoSpark User ID");
-
-//unsubscribe to trip status
-GeoSpark.unSubscribeTripStatus("GeoSpark Trip ID");
-```
-
-</div>
-
-</div>
-
-You should set the location and event listener to `false` if you do not
-need to stream the user location.
 
 # Toggle Event Flags
 
@@ -367,3 +202,42 @@ error => {
 </div>
 
 </div>
+
+# Subscribe Trip Status
+
+Subscribe to tripStatus using tripId to get real time trip status.
+
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+```
+//subscribe to trip status
+GeoSpark.subscribeTripStatus("GeoSpark Trip ID");
+```
+</div>
+</div>
+
+To stop receiving trip status updates, use the below method.
+
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+```
+//unsubscribe to trip status
+GeoSpark.unSubscribeTripStatus("GeoSpark Trip ID");
+```
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+

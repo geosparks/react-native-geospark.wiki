@@ -1,13 +1,5 @@
 # Listeners
-
-Now that the location tracking is set up, you can subscribe to locations
-and events and use the data locally on your device or send it directly
-to your own backend server.
-
-To do that, you need to set the location and event listener to `true`
-using the below method. By default the status will set `false` and needs
-to be set `true` in order to stream the location and events updates to
-the same device or other devices.
+You can also get the current status of listeners with the below method.
 
 <div class="code panel pdl" style="border-width: 1px;">
 
@@ -26,7 +18,8 @@ error => {
 
 </div>
 
-You can also get the current status of listeners with the below method.
+You only need to call these methods once, as these settings will be persisted across App sessions.
+To listen for location updates, you can add event listeners:
 
 <div class="code panel pdl" style="border-width: 1px;">
 
@@ -44,6 +37,43 @@ error => {
 </div>
 
 </div>
+
+To listen for location received updates, you can add event listeners:
+```
+GeoSpark.startListener('location_received', (result) => {   
+ // do something with location
+});
+```
+To listen for trip status updates, you can add event listeners:
+```
+GeoSpark.startListener('trip_status', (result) => {   
+ // do something with trip_status
+});
+```
+To listen for error updates, you can add event listeners:
+```
+GeoSpark.startListener('error', (result) => {   
+ // do something with error
+});
+```
+Add event listeners outside of your component lifecycle (e.g., outside of componentDidMount) if you want them to work when the app is in the background.
+You can also remove event listeners:
+```
+//Stop location updates
+GeoSpark.stopListener('location'); 
+
+//Stop location received updates
+GeoSpark.stopListener('location_received');  
+
+//Stop trip updates
+GeoSpark.stopListener('trip_status');  
+
+//Stop error updates
+GeoSpark.stopListener('error');  
+```
+
+
+
 
 # Subscribe Location and Trip Status
 

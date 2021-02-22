@@ -176,7 +176,7 @@ GeoSpark.isLocationTracking( status => {
 
 **Android**
 
-Get the current location of the user. You can set the accuracy from 5 to
+Get the current location of the user. You can set the accuracy from 10 to
 100 meters (default is 10).
 
 <div class="code panel pdl" style="border-width: 1px;">

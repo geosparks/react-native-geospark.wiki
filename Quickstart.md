@@ -157,6 +157,18 @@ error => {
 // do something on error
 });
 ```
+You can subscribe to locations and events and use the data locally on your device or send it directly to your own backend server.
+
+To do that, you need to set the location and event listener to true using the below method. By default the status will set to false and needs to be set to true in order to stream the location and events updates to the same device or other devices.
+
+```
+GeoSpark.toggleListener(locations, events, success => {
+ // do something on success    
+},
+error => {
+// do something on error
+});
+```
 
 **Request Permissions** 
 =======================
@@ -226,7 +238,7 @@ for continuous tracking.
 | -------- | ----------------- | ------------------ | ------------------------------ |
 | **Mode** | **Battery usage** | **Updates every ** | **Optimised for/advised for ** |
 | Active   | 6% - 12%          | 25 ~ 250 meters    | Ride Hailing / Sharing         |
-| Reactive | 3% - 6%           | 50 ~ 500 meters    | On Demand Services             |
+| Balanced | 3% - 6%           | 50 ~ 500 meters    | On Demand Services             |
 | Passive  | 0% - 1%           | 100 ~ 1000 meters  | Social Apps                    |
 
 </div>
@@ -234,10 +246,10 @@ for continuous tracking.
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 //active tracking
 GeoSpark.startTracking(GeoSpark.TrackingMode.ACTIVE);
-// reactive tracking
-GeoSpark.startTracking(GeoSpark.TrackingMode.REACTIVE);
-// active tracking
-GeoSpark.startTracking(GeoSpark.TrackingMode.ACTIVE);
+// balanced tracking
+GeoSpark.startTracking(GeoSpark.TrackingMode.BALANCED);
+// passive tracking
+GeoSpark.startTracking(GeoSpark.TrackingMode.PASSIVE);
 ```
 
 ### Custom Tracking Modes 
@@ -296,3 +308,84 @@ To stop the tracking use the below method.
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 GeoSpark.stopTracking();
 ```
+
+Publish Messages 
+=================
+ 
+**PublishOnly**
+
+It will start publishing the location updates which will be available for other users or your backend libraries to listen to these location updates. This method will only publish and will not save location data to our server.
+We will now have an option to send meta-data as a parameter along with location updates in the below json format.
+
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+GeoSpark.publishOnly(arrayOfPublishParameters, metadataJSON);
+```
+Example
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+//arrayOfPublishParameters is mandatory 
+let arrayOfPublishParameters = [GeoSpark.Publish.USER_ID, 
+           GeoSpark.Publish.APP_ID,
+           GeoSpark.Publish.APP_CONTEXT];
+
+//Metadata is not mandatory
+let metadataJSON = {"METADATA": {"1": true, "2": true, "3":true}};
+
+GeoSpark.publishOnly(arrayOfPublishParameters, metadataJSON);
+(optional)
+GeoSpark.publishOnly(arrayOfPublishParameters, null);
+```
+**PublishAndSave**
+
+It will both publish location data and these data will be sent to Roam servers for further processing and data will be saved in our database servers.
+We will now have an option to send meta-data as a parameter along with location updates in the below json format.
+
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+GeoSpark.publishAndSave(metadataJSON);
+```
+Example
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+//Metadata is not mandatory
+let metadataJSON = {"METADATA": {"1": true, "2": true, "3":true}};
+
+GeoSpark.publishAndSave(metadataJSON);
+(optional)
+GeoSpark.publishAndSave(null);
+```
+**StopPublishing**
+
+It will stop publishing the location data to other clients.
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+GeoSpark.stopPublishing();
+```
+
+Subscribe Messages
+=================
+
+Now that you have enabled the location listener, use the below method to subscribe to your own or other user's location updates and events. 
+
+**Subscribe**
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+GeoSpark.subscribe(TYPE, "USER-ID");
+```
+**UnSubscribe**
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
+GeoSpark.unSubscribe(TYPE, "USER-ID");
+```
+
+<div class="table-wrap">
+
+| **Type**                            | **Description** | 
+| ----------------------------------- | -------- | 
+| GeoSpark.SubscribeListener.LOCATION | Subscribe to your own location (or) other user's location updates.   | 
+| GeoSpark.SubscribeListener.EVENTS   | Subscribe to your own events.  | 
+| GeoSpark.SubscribeListener.BOTH     | Subscribe to your own events and location (or) other user's location updates.  | 
+
+
+
+
+
+
+
+
+
+

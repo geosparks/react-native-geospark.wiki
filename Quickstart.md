@@ -59,9 +59,16 @@ Embed Swift Standard Libraries' to 'Yes'.
 
 **Android**
 
-Install the SDK to your project via `Gradle` in Android Studio, add the
-dependencies below in your `app build.gradle` file.
+Install the SDK to your project via `Gradle` in Android Studio, add the maven below in your `project build.gradle` file.
 
+``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: groovy; gutter: false; theme: Confluence" data-theme="Confluence"}
+repositories { 
+    maven { 
+        url 'https://com-geospark-android.s3.amazonaws.com/' 
+    } 
+} 
+```
+add the dependencies below in your `app build.gradle` file.
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: groovy; gutter: false; theme: Confluence" data-theme="Confluence"}
 dependencies {
  implementation 'com.geospark.android:geospark:3.1.0'
@@ -159,7 +166,7 @@ error => {
 ```
 You can subscribe to locations and events and use the data locally on your device or send it directly to your own backend server.
 
-To do that, you need to set the location and event listener to true using the below method. By default the status will set to false and needs to be set to true in order to stream the location and events updates to the same device or other devices.
+To do that, you need to set the location and event listener to `true` using the below method. By default the status will set to `false` and needs to be set to `true` in order to stream the location and events updates to the same device or other devices.
 
 ```
 GeoSpark.toggleListener(locations, events, success => {
@@ -315,7 +322,7 @@ Publish Messages
 **PublishOnly**
 
 It will start publishing the location updates which will be available for other users or your backend libraries to listen to these location updates. This method will only publish and will not save location data to our server.
-We will now have an option to send meta-data as a parameter along with location updates in the below json format.
+We will now have an option to send `meta-data` as a parameter along with location updates in the below json format.
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 GeoSpark.publishOnly(arrayOfPublishParameters, metadataJSON);

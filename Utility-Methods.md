@@ -184,6 +184,54 @@ Get the current location of the user. You can set the accuracy from 5 to
 <div class="codeContent panelContent pdl">
 
 ``` java
+GeoSpark.getCurrentLocationListener(accuracy);
+```
+
+</div>
+
+</div>
+
+You only need to call these method once, as these settings will be persisted across App sessions.
+
+To listen for location updates, you can add event listeners:
+
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+``` java
+GeoSpark.startListener('location', (result) => {   
+ // do something with location
+});
+```
+
+</div>
+
+</div>
+
+You can also remove event listeners:
+
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+``` java
+//Stop location updates
+GeoSpark.stopListener('location'); 
+```
+
+</div>
+
+</div>
+
+
+Get the current location of the user in callback.
+
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+``` java
 GeoSpark.getCurrentLocation(DesiredAccuracy, accuracy, success => { 
   // do something on success    
 }, error => {
@@ -194,6 +242,7 @@ GeoSpark.getCurrentLocation(DesiredAccuracy, accuracy, success => {
 </div>
 
 </div>
+
 
 <div class="table-wrap">
 

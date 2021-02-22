@@ -507,35 +507,8 @@ GeoSpark.offlineLocationTracking(Boolean);
 
 </div>
 
-# Location Publisher
-
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl">
-
-``` java
-GeoSpark.locationPublisher(Boolean);
-```
-
-</div>
-
 <div class="table-wrap">
 
-<table>
-<thead>
-<tr class="header">
-<th><p><strong>Parameter</strong></p></th>
-<th><p><strong>Description</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><p>Boolean</p></td>
-<td><p><strong>true</strong> (default) -- Location publisher enabled.<br />
-<strong>false</strong> -- Location publisher disabled.</p></td>
-</tr>
-</tbody>
-</table>
 
 # Accuracy filter
 For enable accuracy filter for passive , active and reactive tracking
